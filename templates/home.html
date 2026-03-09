@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library</title>
+  </head>
+  <body>
+
+    <h1>My Library</h1>
+
+    <p>
+      <a href="/add_author">Add Author</a> |
+      <a href="/add_book">Add Book</a>
+    </p>
+    <form action="/" method="GET">
+  <input type="text" name="q" value="{{ q or '' }}" placeholder="Search by title">
+  <input type="hidden" name="sort" value="{{ sort or 'title' }}">
+  <button type="submit">Search</button>
+  <a href="/">Clear</a>
+</form>
+
+{% if message %}
+  <p>{{ message }}</p>
+{% endif %}
+
+    <p>
+  Sort:
+  <a href="/?sort=title">by title</a> |
+  <a href="/?sort=author">by author</a>
+</p>
+
+    {% if books and books|length > 0 %}
+      <ul>
+  {% for book in books %}
+  <li style="margin-bottom: 12px;">
+    <a href="https://openlibrary.org/isbn/{{ book.isbn }}" target="_blank" rel="noopener noreferrer">
+      <img
+        src="https://covers.openlibrary.org/b/isbn/{{ book.isbn }}-S.jpg?default=false"
+        alt="Cover for {{ book.title }}"
+        style="height: 80px; width: auto; vertical-align: middle; margin-right: 10px;"
+        onerror="this.style.display='none';"
+      >
+    </a>
+
+    <strong>{{ book.title }}</strong>
+    — {{ book.author.name }}
+    (ISBN: {{ book.isbn }}, Year: {{ book.publication_year }})
+
+    <form action="/book/{{ book.id }}/delete" method="POST" style="display:inline; margin-left: 20px;">
+      <button type="submit">Delete Book</button>
+    </form>
+  </li>
+{% endfor %}
+        
+      </ul>
+    {% else %}
+      <p>No books yet. Add one!</p>
+    {% endif %}
+
+  </body>
+</html>
